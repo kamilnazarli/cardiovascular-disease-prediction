@@ -1,0 +1,61 @@
+"""Making predictions based on given sample"""
+
+
+import joblib
+import pandas as pd
+
+from config import (MODEL_PATH, RAW_FIELDS, THRESHOLD)
+
+from src.train import build_model_input
+
+
+def load_model():
+    """Loading the existing model if the model is not given"""
+
+    return joblib.load(MODEL_PATH)
+
+
+def predict_sample(patient, model=None):
+    """Predicting the given patient"""
+
+
+    # Raising an error if we have missing fields in the given input
+    missing_fields = [f for f in RAW_FIELDS if f not in patient]
+
+    if missing_fields:
+        raise ValueError(f"Missing field(s) in the input: {missing_fields}")
+
+
+    model = model or load_model()
+    row = pd.DataFrame({f: patient[f] for f in RAW_FIELDS})
+
+    # making patient ready for model input
+    X = build_model_input(row)
+
+    proba = model.predict_proba(X)[:, 1]
+
+    result = (proba > THRESHOLD).astype(int)
+    
+    return "Sick" if result == 1 else "Healthy"
+
+
+if __name__ == "__main__":
+
+
+    # sample patient
+    example = {
+        "age": 23389,
+        "gender": 1,
+        "height": 170,
+        "weight": 65,
+        "ap_hi": 145,
+        "ap_lo": 90,
+        "cholesterol": 2,
+        "gluc": 1,
+        "smoke": 0,
+        "alco": 0,
+        "active": 1
+    }
+
+    print(f"Our patient is: {predict_sample(example)}")
+
