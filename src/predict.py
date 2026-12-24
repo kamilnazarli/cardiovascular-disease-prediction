@@ -6,11 +6,13 @@ import pandas as pd
 
 from src.config import (MODEL_PATH, RAW_FIELDS, THRESHOLD)
 
-from src.train import build_model_input
+from src.data_pipeline import build_model_input
 
 
 def load_model(path=MODEL_PATH):
     """Loading the existing model if the model is not given"""
+
+    print("Loading the already trained model")
 
     if not path.exists():
         raise FileNotFoundError(
@@ -23,6 +25,7 @@ def load_model(path=MODEL_PATH):
 def predict_sample(patient, model=None):
     """Predicting the given patient"""
 
+    print("Making predictions")
 
     # Raising an error if we have missing fields in the given input
     missing_fields = [f for f in RAW_FIELDS if f not in patient]

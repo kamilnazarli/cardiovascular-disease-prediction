@@ -32,4 +32,7 @@ XGB_PARAMS = {
     'learning_rate': np.float64(0.13526405540621358),
     'max_depth': 3,
     'n_estimators': 268,
-    'subsample': np.float64(0.8447411578889518)} 
+    'subsample': np.float64(0.8447411578889518),
+    'random_state':RANDOM_SEED} 
+
+# prediction policy

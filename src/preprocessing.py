@@ -40,17 +40,18 @@ def ensure_dataset(path):
 def load_raw(path):
     """Read the raw file and drop useless columns like id"""
 
-    if not path.exists():
-        raise FileNotFoundError(
-            f"No data at {path}."
-        )
+    print("Loading the data...")
+
+    ensure_dataset(path)
 
     return pd.read_csv(path, sep=";").drop(columns=["id"])
+
 
 
 def split_raw(df):
     """Split into train, validation, and test """
 
+    print("Splitting the data...")
     X = df.drop(columns=[TARGET])
     y = df[TARGET]
 
@@ -79,11 +80,14 @@ def clean_data(df):
 
     """Applying cleaning rules"""    
 
+    print("Cleaning the data...")
+
     # dropping duplicated rows
     df = df.drop_duplicates()
 
     # converting days to years to remove high cardinality
-    df["age"] = round(df["age"] / 365.25, 1)
+    df = df.copy()
+    df["age"] = (df["age"].astype("float32") / 365.25).round(2)
 
     # arterial pressure ranges applied to X
     low_ap_mask = df["ap_lo"].between(40, 140)
