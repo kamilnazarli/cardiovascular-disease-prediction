@@ -40,6 +40,11 @@ def ensure_dataset(path):
 def load_raw(path):
     """Read the raw file and drop useless columns like id"""
 
+    if not path.exists():
+        raise FileNotFoundError(
+            f"No data at {path}."
+        )
+
     return pd.read_csv(path, sep=";").drop(columns=["id"])
 
 

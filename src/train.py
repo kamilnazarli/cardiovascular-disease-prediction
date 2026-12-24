@@ -2,7 +2,7 @@
     Model training and cross-validation
 """
 
-from config import (TARGET, XGB_PARAMS, MODEL_PATH)
+from src.config import (TARGET, XGB_PARAMS, MODEL_PATH)
 from src.preprocessing import (load_raw, ensure_dataset, split_raw,
                                clean_data, build_preprocessor, DATA_PATH)
 from src.features import (engineer_features)

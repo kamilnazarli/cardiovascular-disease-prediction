@@ -4,15 +4,20 @@
 import joblib
 import pandas as pd
 
-from config import (MODEL_PATH, RAW_FIELDS, THRESHOLD)
+from src.config import (MODEL_PATH, RAW_FIELDS, THRESHOLD)
 
 from src.train import build_model_input
 
 
-def load_model():
+def load_model(path=MODEL_PATH):
     """Loading the existing model if the model is not given"""
 
-    return joblib.load(MODEL_PATH)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"No trained model at {path}. Run `python -m src.train` first"
+        )
+
+    return joblib.load(path)
 
 
 def predict_sample(patient, model=None):
@@ -27,7 +32,7 @@ def predict_sample(patient, model=None):
 
 
     model = model or load_model()
-    row = pd.DataFrame({f: patient[f] for f in RAW_FIELDS})
+    row = pd.DataFrame([{f: patient[f] for f in RAW_FIELDS}])
 
     # making patient ready for model input
     X = build_model_input(row)

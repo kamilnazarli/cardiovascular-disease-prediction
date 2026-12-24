@@ -2,6 +2,7 @@
     Feature engineering and feature selection part
 """
 
+import numpy as np
 
 def engineer_features(df):
     """Engineering additional features"""

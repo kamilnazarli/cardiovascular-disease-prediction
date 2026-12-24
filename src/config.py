@@ -6,7 +6,7 @@ import numpy as np
 
 
 # Paths
-ROOT = Path.resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = Path(ROOT / "data" / "cardio_train.csv")
 MODEL_DIR = Path(ROOT / "models")
 MODEL_PATH = MODEL_DIR / "heart_risk_model.joblib"
@@ -17,8 +17,8 @@ KAGGLE_DATASET = "sulianova/cardiovascular-disease-dataset"
 TARGET = "cardio"  # target column name
 
 # Raw data fields
-RAW_FIELDS = ['id', 'age', 'gender', 'height', 'weight', 'ap_hi', 'ap_lo',
-              'cholesterol', 'gluc', 'smoke', 'alco', 'active', 'cardio']
+RAW_FIELDS = ['age', 'gender', 'height', 'weight', 'ap_hi', 'ap_lo',
+              'cholesterol', 'gluc', 'smoke', 'alco', 'active']
 
 # Data split
 RANDOM_SEED = 42
