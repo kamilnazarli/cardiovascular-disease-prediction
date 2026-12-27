@@ -23,7 +23,7 @@ The dataset includes features related to:
 
 The target variable represents the presence or absence of cardiovascular disease.
 
-[Data source: ](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset)
+Data source: [Link](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset)
 
 ## Installation
 
@@ -49,8 +49,10 @@ Activate it and install dependencies:
 ```
 # On macOS / Linux:
 source .venv/bin/activate
+
 # On Windows (PowerShell):
 .\.venv\Scripts\Activate.ps1
+
 # On Windows (CMD):
 .\.venv\Scripts\activate.bat
 
@@ -61,7 +63,7 @@ pip install -r requirements.txt
 
 As a result of experimentations inside [main notebook](notebooks/disease_prediction_full.ipynb) the final model is XGBoost classifier followed by preprocessing steps inside pipeline with the threshold of 0.4 . 
 
-Data splitted into train, test and validation sets useing 70/15/15 rule.
+Data splitted into train, test and validation sets useing 70/15/15 rule and model evaluated on unseen test set.
 
 ### Performance on the validation set:
 
