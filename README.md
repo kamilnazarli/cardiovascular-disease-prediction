@@ -3,12 +3,31 @@
 
 ## Overview
 
-This project aims to predict cardivascular disease risk beforehand. The objectove is to build end-to-end machine learning workflow covering data analysis, data preprocessing, feature engineering, model training, prediction and model evaluation.
+This project uses a machine learning classification model to predict the likelihood of cardiovascular disease based on patient characteristics and health-related measurements. The objective is to build end-to-end machine learning workflow covering data analysis, data preprocessing, feature engineering, model training, prediction and model evaluation.
 
+## Dataset
+
+This project uses a cardiovascular disease dataset containing patient health information and medical indicators.
+
+The dataset includes features related to:
+
+- Age
+- Gender
+- Height and weight
+- Blood pressure
+- Cholesterol levels
+- Glucose levels
+- Smoking habits
+- Alcohol consumption
+- Physical activity
+
+The target variable represents the presence or absence of cardiovascular disease.
+
+[Data source: ](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset)
 
 ## Installation
 
-## Prerequisities
+### Prerequisities
 -   Python 3.13
 -   pip package manager
 
@@ -22,7 +41,7 @@ cd cardiovascular-disease-prediction
 Create a virtual environment:
 
 ```
-python -m venv venv
+python -m venv .venv
 ```
 
 Activate it and install dependencies:
@@ -37,3 +56,27 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 ```
+
+## Model Evaluation
+
+As a result of experimentations inside [main notebook](notebooks/disease_prediction_full.ipynb) the final model is XGBoost classifier followed by preprocessing steps inside pipeline with the threshold of 0.4 . 
+
+Data splitted into train, test and validation sets useing 70/15/15 rule.
+
+### Performance on the validation set:
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 0.7190 |
+| ROC-AUC | 0.7975 |
+| Recall | 0.7748 |
+| Precision | 0.6933 |
+
+### Performance on test set:
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 0.7294 |
+| ROC-AUC | 0.8000 |
+| Recall | 0.7808 |
+| Precision | 0.7044 |
