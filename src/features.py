@@ -40,5 +40,15 @@ def engineer_features(df):
 
     df_updated['bp_category'] = np.select(conditions, results, default='Unknown')
 
+    bp_mapping = {
+    'Normal': 1,
+    'Elevated': 2,
+    'Stage 1': 3,
+    'Stage 2': 4,
+    'Crisis': 5
+}
 
+    df_updated['bp_category'] = (
+        df_updated['bp_category'].map(bp_mapping)
+    )
     return df_updated

@@ -28,11 +28,11 @@ THRESHOLD = 0.4
 
 # model hyperparameters that will be used
 XGB_PARAMS = {
-    'colsample_bytree': np.float64(0.8099025726528951), 
-    'learning_rate': np.float64(0.13526405540621358),
-    'max_depth': 3,
-    'n_estimators': 268,
-    'subsample': np.float64(0.8447411578889518),
-    'random_state':RANDOM_SEED} 
+    'colsample_bytree': np.float64(0.7243929286862649),
+    'learning_rate': np.float64(0.10430316338775664),
+    'max_depth': 5,
+    'n_estimators': 221,
+    'subsample': np.float64(0.8550229885420852),
+    'random_state': RANDOM_SEED}
 
 # prediction policy

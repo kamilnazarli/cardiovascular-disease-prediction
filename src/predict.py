@@ -42,7 +42,7 @@ def predict_sample(patient, model=None):
 
     proba = model.predict_proba(X)[:, 1]
 
-    result = (proba > THRESHOLD).astype(int)
+    result = (proba >= THRESHOLD).astype(int)
     
     return "Sick" if result == 1 else "Healthy"
 

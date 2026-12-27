@@ -3,7 +3,7 @@
 """
 
 
-from src.config import (TARGET)
+from src.config import (TARGET, THRESHOLD)
 from src.data_pipeline import prepare_data
 from src.preprocessing import build_preprocessor, split_raw
 from src.predict import load_model
@@ -25,12 +25,6 @@ from sklearn.metrics import (
 def evaluate_model(model=None):
     """Evaluate model's performance on unseen data"""
 
-    model = model or load_model()
-
-
-def evaluate_model(model=None):
-    """Evaluate model's performance on unseen data"""
-
     print("Evaluating the model...")
 
     model = model or load_model()
@@ -41,8 +35,13 @@ def evaluate_model(model=None):
     # Predictions
     start_inference = time.time()
 
-    y_train_pred = model.predict(X_train)
-    y_val_pred = model.predict(X_val)
+    y_train_proba = model.predict_proba(X_train)[:, 1]
+    y_train_pred = (y_train_proba >= THRESHOLD).astype(int)
+    # y_train_pred = model.predict(X_train)
+
+    y_val_proba = model.predict_proba(X_val)[:, 1]
+    y_val_pred = (y_val_proba >= THRESHOLD).astype(int)
+    # y_val_pred = model.predict(X_val)
 
     end_inference = time.time()
 

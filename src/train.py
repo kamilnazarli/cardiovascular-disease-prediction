@@ -37,7 +37,8 @@ def train_model():
     # preprocessing step inside the pipeline
     preprocessor = build_preprocessor(X_train)
 
-    xgb_classifier = XGBClassifier(**XGB_PARAMS)
+    xgb_classifier = XGBClassifier(
+        **XGB_PARAMS)
 
     xgb_pipeline = Pipeline([
         ('preprocessor', preprocessor),
