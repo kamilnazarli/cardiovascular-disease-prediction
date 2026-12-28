@@ -36,3 +36,5 @@ XGB_PARAMS = {
     'random_state': RANDOM_SEED}
 
 # prediction policy
+NEGATIVE_THRESHOLD = 0.3
+POSITIVE_THRESHOLD = 0.7

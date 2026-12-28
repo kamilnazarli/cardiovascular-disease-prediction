@@ -4,7 +4,8 @@
 import joblib
 import pandas as pd
 
-from src.config import (MODEL_PATH, RAW_FIELDS, THRESHOLD)
+from src.config import (MODEL_PATH, RAW_FIELDS, THRESHOLD,
+                        NEGATIVE_THRESHOLD, POSITIVE_THRESHOLD)
 
 from src.data_pipeline import build_model_input
 
@@ -28,27 +29,59 @@ def predict_sample(patient, model=None):
     print("Making predictions")
 
     # Raising an error if we have missing fields in the given input
-    missing_fields = [f for f in RAW_FIELDS if f not in patient]
+    # print(f"Patient: {patient.model_dump()}")
+    patient_dict = patient.model_dump()
+    missing_fields = [f for f in RAW_FIELDS if f not in patient_dict]
+
 
     if missing_fields:
         raise ValueError(f"Missing field(s) in the input: {missing_fields}")
 
-
     model = model or load_model()
-    row = pd.DataFrame([{f: patient[f] for f in RAW_FIELDS}])
+
+    row = pd.DataFrame([{f: patient_dict[f] for f in RAW_FIELDS}])
 
     # making patient ready for model input
     X = build_model_input(row)
 
-    proba = model.predict_proba(X)[:, 1]
+    proba = float(model.predict_proba(X)[:, 1])
 
-    result = (proba >= THRESHOLD).astype(int)
-    
-    return "Sick" if result == 1 else "Healthy"
+    return predict_with_policy(proba)
+
+
+def predict_with_policy(
+    probability,
+    negative_threshold=NEGATIVE_THRESHOLD,
+    positive_threshold=POSITIVE_THRESHOLD
+):
+    if probability < negative_threshold:
+        decision = "Negative"
+
+    elif probability > positive_threshold:
+        decision = "Positive"
+
+    else:
+        decision = "Review"
+
+    confidence = max(probability, 1 - probability)
+
+    if confidence >= 0.90:
+        confidence_level = "High"
+    elif confidence >= 0.70:
+        confidence_level = "Medium"
+    else:
+        confidence_level = "Low"
+
+    return {
+        "probability": probability,
+        "decision": decision,
+        "confidence": confidence,
+        "confidence_level": confidence_level
+    }
+
 
 
 if __name__ == "__main__":
-
 
     # sample patient
     example = {
