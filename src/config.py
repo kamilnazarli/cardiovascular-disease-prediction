@@ -11,7 +11,7 @@ DATA_PATH = Path(ROOT / "data" / "cardio_train.csv")
 MODEL_DIR = Path(ROOT / "models")
 MODEL_PATH = MODEL_DIR / "heart_risk_model.joblib"
 # METADATA_PATH
-# BASELINE_PATH
+BASELINE_PATH = Path(ROOT / "models" / "baseline.json")
 
 KAGGLE_DATASET = "sulianova/cardiovascular-disease-dataset"
 TARGET = "cardio"  # target column name
