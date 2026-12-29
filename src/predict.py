@@ -2,12 +2,14 @@
 
 
 import joblib
+import json
 import pandas as pd
 
 from src.config import (MODEL_PATH, RAW_FIELDS, THRESHOLD,
-                        NEGATIVE_THRESHOLD, POSITIVE_THRESHOLD)
+                        NEGATIVE_THRESHOLD, POSITIVE_THRESHOLD, BASELINE_PATH)
 
 from src.data_pipeline import build_model_input
+from src.validation import check_out_range
 
 
 def load_model(path=MODEL_PATH):
@@ -33,6 +35,8 @@ def predict_sample(patient, model=None):
     patient_dict = patient.model_dump()
     missing_fields = [f for f in RAW_FIELDS if f not in patient_dict]
 
+    # validate each field to get warnings about feature ranges
+    warnings = check_out_range(patient_dict, load_baseline(BASELINE_PATH))
 
     if missing_fields:
         raise ValueError(f"Missing field(s) in the input: {missing_fields}")
@@ -46,13 +50,14 @@ def predict_sample(patient, model=None):
 
     proba = float(model.predict_proba(X)[:, 1])
 
-    return predict_with_policy(proba)
+    return predict_with_policy(proba, warnings)
 
 
 def predict_with_policy(
     probability,
+    warnings,
     negative_threshold=NEGATIVE_THRESHOLD,
-    positive_threshold=POSITIVE_THRESHOLD
+    positive_threshold=POSITIVE_THRESHOLD,
 ):
     if probability < negative_threshold:
         decision = "Negative"
@@ -72,13 +77,23 @@ def predict_with_policy(
     else:
         confidence_level = "Low"
 
+
     return {
         "probability": probability,
         "decision": decision,
         "confidence": confidence,
-        "confidence_level": confidence_level
+        "confidence_level": confidence_level,
+        "warnings": warnings
     }
 
+
+def load_baseline(baseline_path):
+    """Load the data from existing baseline file"""
+
+    with open(baseline_path, "r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    return data
 
 
 if __name__ == "__main__":

@@ -2,9 +2,10 @@
 
 
 from fastapi import FastAPI
+
 from src.schemas import PatientIn, PatientOut
 from src.predict import predict_sample
-
+from src.validation import check_out_range
 
 app = FastAPI()
 
@@ -14,6 +15,7 @@ async def root():
 
 @app.post("/predict")
 async def predict_patient(patient: PatientIn):
+
     return predict_sample(patient)
 
 
