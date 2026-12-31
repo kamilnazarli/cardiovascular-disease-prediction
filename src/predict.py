@@ -48,7 +48,7 @@ def predict_sample(patient, model=None):
     # making patient ready for model input
     X = build_model_input(row)
 
-    proba = float(model.predict_proba(X)[:, 1])
+    proba = float(model.predict_proba(X)[0, 1])
 
     return predict_with_policy(proba, warnings)
 
